@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brayo Trading Center</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f9fafc;
+            color: #1e2b3a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header / Nav */
+        header {
+            background: #0f1c2e;
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #f8b84a;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #f8b84a;
+            font-weight: 300;
+        }
+
+        nav a {
+            color: #eef2f7;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #f8b84a;
+        }
+
+        nav a i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(145deg, #0f1c2e 0%, #1e3a5f 100%);
+            color: white;
+            padding: 70px 0 90px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "📊";
+            font-size: 22rem;
+            position: absolute;
+            right: -40px;
+            bottom: -70px;
+            opacity: 0.06;
+            transform: rotate(8deg);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 i {
+            color: #f8b84a;
+            margin-right: 8px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            cursor: default;
+        }
+
+        .btn-primary {
+            background: #f8b84a;
+            color: #0f1c2e;
+        }
+
+        .btn-primary:hover {
+            background: #ffcd7a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(248, 184, 74, 0.25);
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            border-color: #f8b84a;
+            background: rgba(248, 184, 74, 0.1);
+        }
+
+        /* Section styling */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0f1c2e;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: #f8b84a;
+            border-radius: 4px;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: #4b5c6f;
+            max-width: 700px;
+            margin-bottom: 48px;
+        }
+
+        /* Services / cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+            transition: all 0.25s;
+            border: 1px solid #edf2f7;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.06);
+            border-color: #f8b84a30;
+        }
+
+        .service-icon {
+            font-size: 2.6rem;
+            color: #f8b84a;
+            margin-bottom: 18px;
+            background: #fef4e6;
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #0f1c2e;
+        }
+
+        .service-card p {
+            color: #4b5c6f;
+            font-size: 0.98rem;
+        }
+
+        /* About / Why choose */
+        .about-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+            border: 1px solid #edf2f7;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #2e4057;
+        }
+
+        .about-stats {
+            flex: 1.2;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .stat-item {
+            background: #f3f8ff;
+            padding: 18px 24px;
+            border-radius: 18px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f1c2e;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            color: #4b5c6f;
+            font-weight: 500;
+        }
+
+        /* Contact & footer */
+        .contact-section {
+            background: #0f1c2e;
+            color: white;
+            border-radius: 40px 40px 0 0;
+            padding: 60px 0 20px;
+            margin-top: 30px;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info h3 i {
+            color: #f8b84a;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+        }
+
+        .contact-detail i {
+            width: 28px;
+            color: #f8b84a;
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255,255,255,0.04);
+            padding: 30px;
+            border-radius: 28px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .contact-form h4 {
+            font-size: 1.4rem;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 40px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #aab9c9;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #f8b84a;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .form-group textarea {
+            border-radius: 24px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            background: #f8b84a;
+            color: #0f1c2e;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: default;
+            width: 100%;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit i {
+            font-size: 1.1rem;
+        }
+
+        .btn-submit:hover {
+            background: #ffcd7a;
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 25px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #aab9c9;
+            font-size: 0.95rem;
+        }
+
+        .footer-bottom i {
+            color: #f8b84a;
+            margin: 0 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 750px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav a {
+                margin: 0 12px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+
+            .contact-grid {
+                flex-direction: column;
+            }
+
+            .about-highlight {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>Brayo <span>Trading Center</span></h1>
+            </div>
+            <nav>
+                <a href="#"><i class="fas fa-home"></i> Home</a>
+                <a href="#services"><i class="fas fa-cogs"></i> Services</a>
+                <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2><i class="fas fa-handshake"></i> Trade Smarter.<br>Grow Faster.</h2>
+                <p>Brayo Trading Center gives you the tools, analytics, and network to buy, sell, and scale across global markets — all from one powerful hub.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> Get started</a>
+                    <a href="#services" class="btn btn-outline"><i class="fas fa-chevron-down"></i> Explore services</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">What we offer</h2>
+            <p class="section-subtitle">From market intelligence to seamless execution, Brayo Trading Center covers every part of your trading journey.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Market Analytics</h3>
+                    <p>Real-time data, trend analysis, and custom dashboards to help you make informed decisions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Global Exchange</h3>
+                    <p>Access to multiple asset classes and international markets with competitive spreads.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Risk Management</h3>
+                    <p>Advanced tools and advisory to protect your capital and manage exposure effectively.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Expert Advisory</h3>
+                    <p>One-on-one sessions with trading veterans who understand the pulse of the market.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / why choose -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Why Brayo?</h2>
+            <p class="section-subtitle">Trusted by traders and institutions since 2015 — we combine technology with human insight.</p>
+            <div class="about-highlight">
+                <div class="about-text">
+                    <p><strong>Brayo Trading Center</strong> is more than a platform — it's a community of forward‑thinking traders. We provide the infrastructure, education, and support you need to navigate complex markets with confidence.</p>
+                    <p>Our team has decades of combined experience in commodities, forex, and digital assets. Whether you're just starting out or scaling a portfolio, we tailor solutions to your goals.</p>
+                    <p><i class="fas fa-check-circle" style="color: #f8b84a; margin-right: 8px;"></i> Transparent pricing & no hidden fees</p>
+                    <p><i class="fas fa-check-circle" style="color: #f8b84a; margin-right: 8px;"></i> 24/7 dedicated support</p>
+                    <p><i class="fas fa-check-circle" style="color: #f8b84a; margin-right: 8px;"></i> Secure, regulated environment</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">12k+</div>
+                        <div class="stat-label">Active traders</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">$2.4B</div>
+                        <div class="stat-label">Monthly volume</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Global markets</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / footer -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3><i class="fas fa-headset"></i> Talk to Brayo</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>101 Trade Avenue, Nairobi, Kenya</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+254 700 123 456</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>hello@brayotrading.com</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon–Fri: 8am – 8pm EAT</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h4><i class="fas fa-paper-plane" style="color: #f8b84a; margin-right: 8px;"></i>Send a message</h4>
+                    <form onsubmit="event.preventDefault(); alert('Thanks! This is a demo — Brayo Trading Center will reach out soon.');">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email address" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Tell us how we can help..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-arrow-right"></i> Send message
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Brayo Trading Center <i class="fas fa-circle"></i> Built for traders, by traders. <i class="fas fa-chart-simple"></i></p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
