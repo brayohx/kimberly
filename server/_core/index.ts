@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import { createServer } from "http";
+import { Readable } from "node:stream";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { publicPlatformScript } from "./publicConfig";
@@ -17,6 +18,29 @@ async function startServer() {
   app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
   app.get("/api/platform/config.js", (_req, res) => {
     res.set("Cache-Control", "no-store").type("application/javascript").send(publicPlatformScript());
+  });
+  // Keep the browser same-origin while reusing the reference site's public media APIs.
+  // The allowlist prevents this convenience proxy from becoming an open proxy.
+  app.use("/api/talkless", async (req, res, next) => {
+    const relative = req.originalUrl.replace(/^\/api\/talkless/, "/api");
+    const pathname = relative.split("?", 1)[0];
+    const allowed = ["/api/music/", "/api/videos/", "/api/radio/", "/api/lyrics", "/api/feed", "/api/scores", "/api/app-version"];
+    if (!allowed.some(prefix => pathname === prefix || pathname.startsWith(prefix))) return next();
+    try {
+      const upstream = await fetch(`https://music.talkless.co.ke${relative}`, { redirect: "follow" });
+      res.status(upstream.status);
+      const contentType = upstream.headers.get("content-type");
+      const contentLength = upstream.headers.get("content-length");
+      if (contentType) res.setHeader("content-type", contentType);
+      if (contentLength) res.setHeader("content-length", contentLength);
+      const disposition = upstream.headers.get("content-disposition");
+      if (disposition) res.setHeader("content-disposition", disposition);
+      if (!upstream.body) return res.end();
+      Readable.fromWeb(upstream.body as any).pipe(res);
+    } catch (error) {
+      console.error("[Talkless proxy]", error);
+      res.status(502).json({ ok: false, error: "Reference media API unavailable" });
+    }
   });
   registerOAuthRoutes(app);
   // tRPC API
