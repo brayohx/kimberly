@@ -46,3 +46,13 @@ h1,h2,h3,p { margin:0; } h1 { margin-top:20px; font:600 clamp(46px,6vw,76px)/.95
 .video-modal-inner > video { width:100%; max-height:65vh; display:block; background:#000; border-radius:8px; }
 .video-modal-inner h2 { font:600 24px 'Space Grotesk'; margin:10px 0 5px; }.video-modal-inner > div p:last-child { color:var(--muted); font-size:12px; }.video-modal-inner > .primary-btn { margin-top:16px; }.video-close { position:absolute; z-index:1; right:26px; top:26px; background:#0009; color:#fff; }
 @media (max-width:500px) { .video-modal { padding:10px; }.video-modal-inner { padding:10px; } }
+
+/* Ambient broadcast glow: a restrained neon splint behind the K&B hero card. */
+.hero-art { isolation:isolate; }
+.hero-art:before { content:""; position:absolute; z-index:0; width:18px; height:340px; border-radius:999px; background:linear-gradient(180deg,transparent 0%,#bb96ff 22%,#ff5e6c 52%,#84e5c4 78%,transparent 100%); filter:blur(6px); opacity:.55; transform:rotate(39deg); box-shadow:0 0 18px #bb96ff,0 0 38px #ff5e6c88; animation:splintFloat 5.5s ease-in-out infinite; pointer-events:none; }
+.hero-art:after { content:""; position:absolute; z-index:-1; width:245px; height:245px; border-radius:50%; background:radial-gradient(circle,#bb96ff2b 0%,#ff5e6c12 38%,transparent 72%); filter:blur(12px); animation:haloBreath 4.5s ease-in-out infinite; pointer-events:none; }
+.on-air span { animation:livePulse 1.8s ease-in-out infinite; }
+@keyframes splintFloat { 0%,100% { transform:rotate(39deg) translate3d(-8px,5px,0) scaleY(.94); opacity:.38; } 50% { transform:rotate(39deg) translate3d(8px,-5px,0) scaleY(1.04); opacity:.7; } }
+@keyframes haloBreath { 0%,100% { transform:scale(.92); opacity:.65; } 50% { transform:scale(1.08); opacity:1; } }
+@keyframes livePulse { 0%,100% { box-shadow:0 0 0 0 #ff5e6c66; } 50% { box-shadow:0 0 0 5px #ff5e6c00; } }
+@media (prefers-reduced-motion:reduce) { .hero-art:before,.hero-art:after,.on-air span { animation:none; } }
